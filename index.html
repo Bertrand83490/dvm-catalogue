@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DVM – Direct Vet Material</title>
+  <meta name="description" content="Catalogue de matériel vétérinaire – accès direct fournisseur." />
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #5b6975;
+      --line: #d8e3e7;
+      --accent: #2a7f8e;
+      --accent-dark: #1f646e;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(244, 247, 248, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--accent);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .brand strong {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .hero {
+      padding: 76px 0 54px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: #e8f4f6;
+      color: var(--accent-dark);
+      border: 1px solid #cde3e7;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.04;
+      margin: 18px 0 20px;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover { border-color: #bbc9cf; }
+
+    .hero-cards {
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(22, 38, 45, 0.05);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .stat {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+    }
+
+    .card.accent {
+      background: linear-gradient(135deg, var(--accent) 0%, #3b93a3 100%);
+      color: white;
+      border-color: transparent;
+    }
+
+    .section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head small {
+      display: block;
+      color: var(--accent);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 700;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .mini-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(22, 38, 45, 0.04);
+    }
+
+    .mini-card .bar {
+      width: 52px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .mini-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .mini-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact {
+      background: #152126;
+      color: white;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 26px;
+      padding: 24px;
+    }
+
+    .contact-box p,
+    .contact p { color: rgba(255,255,255,0.78); }
+
+    footer {
+      padding: 18px 0 36px;
+      color: #7c8d97;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav { display: none; }
+      .hero { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <small>DVM</small>
+        <strong>Direct Vet Material</strong>
+      </div>
+      <nav>
+        <a href="#catalogue">Catalogue</a>
+        <a href="#fonctionnement">Fonctionnement</a>
+        <a href="#gammes">Gammes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <span class="pill">Accès direct fournisseur • matériel vétérinaire</span>
+        <h1>Un support simple pour consulter le catalogue et prendre contact.</h1>
+        <p class="lead">
+          Sélection d’équipements vétérinaires avec <strong>commande directe fournisseur, sans intermédiaire</strong>, configurations sur demande et accompagnement personnalisé.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#catalogue">Voir le catalogue</a>
+          <a class="btn btn-secondary" href="#fonctionnement">Comprendre le fonctionnement</a>
+        </div>
+      </div>
+
+      <div class="hero-cards">
+        <div class="card accent">
+          <div style="font-size: 14px; opacity: 0.85;">Principe</div>
+          <div class="stat">Vente directe</div>
+          <p>Vente de matériel vétérinaire en commande directe fournisseur, sans intermédiaire, avec possibilités de variantes et de solutions sur mesure.</p>
+        </div>
+
+        <div class="card">
+          <div style="color: var(--muted); font-size: 14px;">Couverture du catalogue</div>
+          <div style="margin-top: 14px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #ffffff; min-height: 220px; display: flex; align-items: stretch;">
+            <img src="catalogue-cover.jpg" alt="Couverture du catalogue matériel vétérinaire" style="width:100%; height:auto; display:block; object-fit:cover;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fonctionnement" class="section wrap">
+      <div class="section-head">
+        <small>Fonctionnement</small>
+        <h2>Commande directe fournisseur, sans intermédiaire</h2>
+        <p>Le site sert de support catalogue. Après un premier contact, la mise en relation se fait par invitation de ma part dans le groupe WhatsApp afin de centraliser les questions, variantes, disponibilités et conditions de commande.</p>
+      </div>
+
+      <div class="grid">
+        <article class="mini-card">
+          <div class="bar"></div>
+          <h3>1. Consultation</h3>
+          <p>Le catalogue permet d’identifier rapidement les principales gammes et références utiles à la clinique.</p>
+        </article>
+
+        <article class="mini-card">
+          <div class="bar"></div>
+          <h3>2. Mise en relation</h3>
+          <p>Après un premier contact, les échanges sont centralisés via WhatsApp, sur invitation, pour les questions techniques, options et besoins spécifiques.</p>
+        </article>
+
+        <article class="mini-card">
+          <div class="bar"></div>
+          <h3>3. Commande directe</h3>
+          <p>La commande est ensuite passée directement auprès du fournisseur, sans intermédiaire, selon les éléments validés.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="catalogue" class="section" style="background: white; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+      <div class="wrap">
+        <div class="section-head">
+          <small>Catalogue</small>
+          <h2>Télécharger le catalogue matériel vétérinaire</h2>
+          <p>
+            Point d’entrée unique pour consulter les principales familles de produits et demander les fiches détaillées ou les configurations complémentaires.
+          </p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="Catalogue-materiel-veterinaire.pdf" download>Télécharger le PDF</a>
+          <a class="btn btn-secondary" href="#contact">Contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="gammes" class="section wrap">
+      <div class="section-head">
+        <small>Gammes</small>
+        <h2>Principales familles de produits</h2>
+        <p>Présentation simple des principales catégories visibles dans le catalogue.</p>
+      </div>
+
+      <div class="grid">
+        <article class="mini-card">
+          <div class="bar"></div>
+          <h3>Chenil & chatterie</h3>
+          <p>Modules inox, cages d’hospitalisation, cages de réveil et solutions sur mesure.</p>
+        </article>
+
+        <article class="mini-card">
+          <div class="bar"></div>
+          <h3>Mobilier</h3>
+          <p>Tables, postes de travail et équipements de clinique adaptés à l’usage quotidien.</p>
+        </article>
+
+        <article class="mini-card">
+          <div class="bar"></div>
+          <h3>Luminaires</h3>
+          <p>Éclairage de soins, lampes opératoires et équipements techniques associés.</p>
+        </article>
+
+        <article class="mini-card">
+          <div class="bar"></div>
+          <h3>Petits équipements</h3>
+          <p>Bistouris, pompes, aspiration, stérilisation et autres indispensables cliniques.</p>
+        </article>
+
+        <article class="mini-card">
+          <div class="bar"></div>
+          <h3>Anesthésie</h3>
+          <p>Appareils, monitoring, concentrateurs et accessoires selon les besoins.</p>
+        </article>
+
+        <article class="mini-card">
+          <div class="bar"></div>
+          <h3>Sur demande</h3>
+          <p>Configurations spécifiques, options complémentaires et besoins particuliers.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-head">
+            <small style="color:#8dd4de;">Contact</small>
+            <h2>Prendre contact</h2>
+            <p>Premier contact par email. La mise en relation WhatsApp se fait ensuite sur invitation de ma part afin de centraliser les échanges.</p>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <p><strong>Email</strong><br />bertrand.lepoint@yahoo.fr</p>
+          <p><strong>WhatsApp</strong><br />Mise en relation par invitation après premier contact</p>
+          <p><strong>Catalogue PDF</strong><br />Téléchargement direct depuis cette page</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <footer>Page support catalogue – DVM / Direct Vet Material</footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
